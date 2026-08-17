@@ -1,0 +1,43 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    environment: production
+    env:
+      VERCEL_ORG_ID: team_4TrBQsvIkFM0lYTqh08Fqxgd
+      VERCEL_PROJECT_ID: prj_YrOA5nLHClfuxUjfOtRNjuVWeJuZ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Deploy to production
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "${VERCEL_TOKEN}" ]; then
+            echo "::error::VERCEL_TOKEN is not set on the production environment."
+            exit 1
+          fi
+          url="$(npx --yes vercel@57.0.0 deploy --prod --yes --token "${VERCEL_TOKEN}")"
+          echo "url=${url}" >> "${GITHUB_OUTPUT}"
+          echo "Deployed ${url}"
+      - name: Check routes
+        run: |
+          base="${{ steps.deploy.outputs.url }}"
+          for p in / /oxc-tsrx /guessless /yuku-tsrx; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "${base}${p}")"
+            echo "${code} ${p}"
+            [ "${code}" = "200" ] || { echo "::error::${p} returned ${code}"; exit 1; }
+          done

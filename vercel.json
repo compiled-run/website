@@ -1,0 +1,28 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/oxc-tsrx", "destination": "https://oxc-tsrx-docs.vercel.app/oxc-tsrx" },
+    { "source": "/oxc-tsrx/:path*", "destination": "https://oxc-tsrx-docs.vercel.app/oxc-tsrx/:path*" },
+    { "source": "/guessless", "destination": "https://guessless-docs.vercel.app/guessless" },
+    { "source": "/guessless/:path*", "destination": "https://guessless-docs.vercel.app/guessless/:path*" },
+    { "source": "/yuku-tsrx", "destination": "https://yuku-tsrx-docs.vercel.app/yuku-tsrx" },
+    { "source": "/yuku-tsrx/:path*", "destination": "https://yuku-tsrx-docs.vercel.app/yuku-tsrx/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/oxc-tsrx",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+      ]
+    },
+    {
+      "source": "/oxc-tsrx/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+      ]
+    }
+  ]
+}
