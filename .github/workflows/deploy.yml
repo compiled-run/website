@@ -33,9 +33,12 @@ jobs:
           url="$(npx --yes vercel@57.0.0 deploy --prod --yes --token "${VERCEL_TOKEN}")"
           echo "url=${url}" >> "${GITHUB_OUTPUT}"
           echo "Deployed ${url}"
-      - name: Check routes
+      - name: Check routes on the production alias
         run: |
-          base="${{ steps.deploy.outputs.url }}"
+          # The deployment URL sits behind Vercel deployment protection, so the
+          # check runs against the production alias the deploy just promoted.
+          base="https://compiled.run"
+          sleep 10
           for p in / /oxc-tsrx /guessless /yuku-tsrx; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${base}${p}")"
             echo "${code} ${p}"

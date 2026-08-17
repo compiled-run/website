@@ -40,7 +40,7 @@ Merging to `main` deploys to production.
 `.github/workflows/deploy.yml` runs on every push to `main` and on manual
 dispatch. It deploys this directory as a static site with `vercel@57.0.0` and
 then checks that `/`, `/oxc-tsrx`, `/guessless`, and `/yuku-tsrx` return 200 on
-the new deployment.
+`https://compiled.run`.
 
 It needs one repository secret, `VERCEL_TOKEN` (a Vercel token with access to
 the `jack-shelton` team). `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are recorded
