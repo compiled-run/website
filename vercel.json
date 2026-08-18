@@ -7,7 +7,9 @@
     { "source": "/guessless", "destination": "https://guessless-docs.vercel.app/guessless" },
     { "source": "/guessless/:path*", "destination": "https://guessless-docs.vercel.app/guessless/:path*" },
     { "source": "/yuku-tsrx", "destination": "https://yuku-tsrx-docs.vercel.app/yuku-tsrx" },
-    { "source": "/yuku-tsrx/:path*", "destination": "https://yuku-tsrx-docs.vercel.app/yuku-tsrx/:path*" }
+    { "source": "/yuku-tsrx/:path*", "destination": "https://yuku-tsrx-docs.vercel.app/yuku-tsrx/:path*" },
+    { "source": "/markless", "destination": "https://markless-docs.vercel.app/markless" },
+    { "source": "/markless/:path*", "destination": "https://markless-docs.vercel.app/markless/:path*" }
   ],
   "headers": [
     {

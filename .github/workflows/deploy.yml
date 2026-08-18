@@ -39,7 +39,7 @@ jobs:
           # check runs against the production alias the deploy just promoted.
           base="https://compiled.run"
           sleep 10
-          for p in / /oxc-tsrx /guessless /yuku-tsrx; do
+          for p in / /markless /oxc-tsrx /guessless /yuku-tsrx; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${base}${p}")"
             echo "${code} ${p}"
             [ "${code}" = "200" ] || { echo "::error::${p} returned ${code}"; exit 1; }
