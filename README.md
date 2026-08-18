@@ -9,6 +9,7 @@ own Vercel project and adds one rewrite pair to `vercel.json` in this repo.
 
 | Path | Proxied from |
 | --- | --- |
+| `/markless` | `https://markless-docs.vercel.app/markless` |
 | `/oxc-tsrx` | `https://oxc-tsrx-docs.vercel.app/oxc-tsrx` |
 | `/guessless` | `https://guessless-docs.vercel.app/guessless` |
 | `/yuku-tsrx` | `https://yuku-tsrx-docs.vercel.app/yuku-tsrx` |
@@ -39,7 +40,7 @@ Merging to `main` deploys to production.
 
 `.github/workflows/deploy.yml` runs on every push to `main` and on manual
 dispatch. It deploys this directory as a static site with `vercel@57.0.0` and
-then checks that `/`, `/oxc-tsrx`, `/guessless`, and `/yuku-tsrx` return 200 on
+then checks that `/`, `/markless`, `/oxc-tsrx`, `/guessless`, and `/yuku-tsrx` return 200 on
 `https://compiled.run`.
 
 It needs one repository secret, `VERCEL_TOKEN` (a Vercel token with access to
